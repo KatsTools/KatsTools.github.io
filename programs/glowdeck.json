@@ -1,0 +1,32 @@
+{
+  "slug": "glowdeck", "name": "Glowdeck", "version": "1.0.0", "released": "27 December 2026",
+  "icon": "glowdeck-icon.png", "wall": true,
+  "tagline": "One small app for all your PC's lights.",
+  "summary": "Control RGB lighting from different brands in one place, without an account. It sits in the system tray and stays out of the way.",
+  "needs": "64-bit Windows 10 or 11, AMD or Intel",
+  "note": "This is the first release. It has only been tested with simulated devices so far, not real RGB hardware. If your lights misbehave, exit Glowdeck and restart the PC; it never saves anything to your hardware.",
+  "downloads": [
+    { "label": "Download the installer", "file": "Glowdeck-Setup-1.0.0.exe" },
+    { "label": "Portable zip", "file": "Glowdeck-1.0.0-portable.zip" },
+    { "label": "Source code", "file": "Glowdeck-1.0.0-source.zip" }
+  ],
+  "features": [
+    ["64 themes to start from", "Change the colors, speed, size, angle and brightness of any of them, then save the result as a profile."],
+    ["No account", "Profiles and settings are plain text files on your own PC. Nothing is uploaded."],
+    ["Quiet at startup", "It opens straight to the tray with no window or pop-up, and sleeps when your lights aren't moving."],
+    ["Profiles that follow your games", "Link a profile to a game and it switches on when the game is in front."],
+    ["Warns about conflicts", "If iCUE, Synapse, Armoury Crate or similar is running, Glowdeck tells you. It never closes another program."]
+  ],
+  "shots": [
+    ["glowdeck-home.webp", "Glowdeck's home screen, with the current theme shown as a wall of LEDs and sliders for speed, brightness, size and angle"],
+    ["glowdeck-themes.webp", "Glowdeck's theme library, a grid of animated previews with category filters"]
+  ],
+  "table": { "title": "What it can light up", "head": ["Hardware", "Support"], "rows": [
+    ["ASUS Aura USB, Gigabyte RGB Fusion 2 USB and ASRock Polychrome USB motherboards", "Built in, each light separately"],
+    ["Supported MSI Mystic Light motherboards", "Built in, one color per zone"],
+    ["Corsair Lighting Node, Commander Pro, LS100 and LT100", "Built in, each light separately"],
+    ["Windows Dynamic Lighting devices", "Built in, each light separately"],
+    ["Memory, graphics cards, and most Razer and Logitech gear", "Needs the free OpenRGB app running with its SDK server on"]
+  ] },
+  "licence": "Free software under GPL-2.0. Device protocols were learned from the OpenRGB project."
+}

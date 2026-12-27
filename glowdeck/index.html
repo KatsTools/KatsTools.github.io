@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowdeck: One small app for all your PC&#x27;s lights.</title>
+<meta name="description" content="Control RGB lighting from different brands in one place, without an account. It sits in the system tray and stays out of the way.">
+<meta property="og:title" content="Glowdeck: One small app for all your PC&#x27;s lights.">
+<meta property="og:description" content="Control RGB lighting from different brands in one place, without an account. It sits in the system tray and stays out of the way.">
+<meta property="og:image" content="https://katstools.github.io/assets/glowdeck-home.webp">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="preload" href="../assets/font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/wall.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="../">KatsTools</a><nav><a href="../#programs">Programs</a><a href="https://github.com/KatsTools/KatsTools.github.io">GitHub</a></nav></header>
+<main id="main">
+<section class="hero"><div class="pitch"><h1>Glowdeck</h1><p class="lead">One small app for all your PC&#x27;s lights.</p><p>Control RGB lighting from different brands in one place, without an account. It sits in the system tray and stays out of the way.</p>
+<div class="act"><a class="btn" href="../downloads/Glowdeck-Setup-1.0.0.exe" download>Download the installer</a><a class="alt" href="../downloads/Glowdeck-1.0.0-portable.zip" download>Portable zip</a></div>
+<small>Version 1.0.0, 386 KB. 64-bit Windows 10 or 11, AMD or Intel.</small></div>
+<div class="stage" data-wall><canvas role="img" aria-label="A wall of lights showing the selected Glowdeck theme"></canvas>
+<div class="picks" role="group" aria-label="Try a theme"></div></div></section>
+<section class="note"><p>This is the first release. It has only been tested with simulated devices so far, not real RGB hardware. If your lights misbehave, exit Glowdeck and restart the PC; it never saves anything to your hardware.</p></section>
+<section class="shots" aria-label="Screenshots"><img src="../assets/glowdeck-home.webp" alt="Glowdeck&#x27;s home screen, with the current theme shown as a wall of LEDs and sliders for speed, brightness, size and angle" width="1092" height="690" loading="lazy"><img src="../assets/glowdeck-themes.webp" alt="Glowdeck&#x27;s theme library, a grid of animated previews with category filters" width="1092" height="690" loading="lazy"></section>
+<section><h2>What it does</h2><dl class="features"><div><dt>64 themes to start from</dt><dd>Change the colors, speed, size, angle and brightness of any of them, then save the result as a profile.</dd></div><div><dt>No account</dt><dd>Profiles and settings are plain text files on your own PC. Nothing is uploaded.</dd></div><div><dt>Quiet at startup</dt><dd>It opens straight to the tray with no window or pop-up, and sleeps when your lights aren&#x27;t moving.</dd></div><div><dt>Profiles that follow your games</dt><dd>Link a profile to a game and it switches on when the game is in front.</dd></div><div><dt>Warns about conflicts</dt><dd>If iCUE, Synapse, Armoury Crate or similar is running, Glowdeck tells you. It never closes another program.</dd></div></dl></section>
+<section><h2>What it can light up</h2><table><thead><tr><th scope="col">Hardware</th><th scope="col">Support</th></tr></thead><tbody><tr><td>ASUS Aura USB, Gigabyte RGB Fusion 2 USB and ASRock Polychrome USB motherboards</td><td>Built in, each light separately</td></tr><tr><td>Supported MSI Mystic Light motherboards</td><td>Built in, one color per zone</td></tr><tr><td>Corsair Lighting Node, Commander Pro, LS100 and LT100</td><td>Built in, each light separately</td></tr><tr><td>Windows Dynamic Lighting devices</td><td>Built in, each light separately</td></tr><tr><td>Memory, graphics cards, and most Razer and Logitech gear</td><td>Needs the free OpenRGB app running with its SDK server on</td></tr></tbody></table></section>
+<section><h2>Installing it</h2><ol class="steps"><li>Run the installer. It installs just for you, so Windows won't ask for an admin password. You can pick any drive.</li><li>Windows may say "Windows protected your PC" because the app isn't signed with a paid certificate. If you're happy with where you got it, choose More info, then Run anyway.</li><li>To remove it later, exit it from the tray, then uninstall it from Windows Settings. Your saved profiles are kept unless you tick the box to delete them.</li></ol></section>
+<section><h2>All files</h2><p>Released 27 December 2026. The long code under each file is its SHA-256 checksum, for checking that your download is intact.</p><ul class="files"><li><a href="../downloads/Glowdeck-Setup-1.0.0.exe" download>Glowdeck-Setup-1.0.0.exe</a> <span>386 KB</span><code>5add0517cb2eca405928a1d53aaa91d55e6d95cb7d27ef3066ea94b9dc45a76f</code></li><li><a href="../downloads/Glowdeck-1.0.0-portable.zip" download>Glowdeck-1.0.0-portable.zip</a> <span>253 KB</span><code>c8db59a91d838caba0245c6e4ce8b15d72eeaf1aa401db0e4326292701d20c74</code></li><li><a href="../downloads/Glowdeck-1.0.0-source.zip" download>Glowdeck-1.0.0-source.zip</a> <span>118 KB</span><code>498eba24c87864ad26c35ba45f9c0a5334380302fe674e1acbdb3d265239ac87</code></li></ul><p>Free software under GPL-2.0. Device protocols were learned from the OpenRGB project.</p></section>
+</main>
+<footer><p>KatsTools makes free Windows programs. This site has no ads, cookies or tracking.</p><p><a href="https://github.com/KatsTools/KatsTools.github.io/issues">Report a problem</a></p></footer>
+</body>
+</html>
