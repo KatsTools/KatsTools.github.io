@@ -53,7 +53,7 @@ for p in progs:
 <div class="act"><a class="btn" href="{p['slug']}/">Get {e(p['name'])}</a><small>{files(p)[0]['size']}, {e(p['needs'])}</small></div></div>
 </article>
 """
-(R / "index.html").write_text(page(f"{SITE}: free Windows programs", "Small, free Windows programs with no accounts and no ads.", f"""<section class="intro"><h1>Small Windows programs that do one job and get out of your way.</h1><p>Free to download. No accounts, no ads.</p></section>
+(R / "index.html").write_text(page(f"{SITE}: free Windows programs", "Simple tools that get the job done.", f"""<section class="intro"><h1>Simple tools that get the job done.</h1></section>
 <section id="programs" aria-label="Programs">
 {items}</section>""", "", any(p.get("wall") for p in progs)), "utf-8")
 
