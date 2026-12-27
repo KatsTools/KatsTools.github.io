@@ -64,17 +64,21 @@ for p in progs:
     t = p.get("table"); tab = ""
     if t:
         tab = f"<section><h2>{e(t['title'])}</h2><table><thead><tr>" + "".join(f'<th scope="col">{e(h)}</th>' for h in t["head"]) + "</tr></thead><tbody>" + "".join(f"<tr><td>{e(a)}</td><td>{e(b)}</td></tr>" for a, b in t["rows"]) + "</tbody></table></section>"
-    allf = "".join(f'<li><a href="{dl}{f["file"]}" download>{e(f["file"])}</a> <span>{f["size"]}</span><code>{f["sha"]}</code></li>' for f in fs)
+    listing = lambda fl: "".join(f'<li><a href="{dl}{f["file"]}" download>{e(f["file"])}</a> <span>{f["size"]}</span><code>{f["sha"]}</code></li>' for f in fl)
+    news = f"<p>{e(p['news'])}</p>" if p.get("news") else ""
+    older = "".join(f'<section id="v{o["version"]}"><h2>Older version: {o["version"]}</h2><p>{e(o["about"])}</p><p>Released {e(o["released"])}.</p><ul class="files">{listing(files(o))}</ul></section>' for o in p.get("older", []))
+    prev = f' <a href="#v{p["older"][0]["version"]}">Get {p["older"][0]["version"]} instead</a>.' if p.get("older") else ""
     body = f"""<section class="hero"><div class="pitch"><h1>{e(p['name'])}</h1><p class="lead">{e(p['tagline'])}</p><p>{e(p['summary'])}</p>
 <div class="act"><a class="btn" href="{dl}{m['file']}" download>{e(m['label'])}</a><a class="alt" href="{dl}{fs[1]['file']}" download>{e(fs[1]['label'])}</a></div>
-<small>Version {p['version']}, {m['size']}. {e(p['needs'])}.</small></div>
+<small>Version {p['version']}, {m['size']}. {e(p['needs'])}.{prev}</small></div>
 {WALL if p.get("wall") else ""}</section>
 <section class="note"><p>{e(p['note'])}</p></section>
 <section class="shots" aria-label="Screenshots">{shots}</section>
 <section><h2>What it does</h2><dl class="features">{feats}</dl></section>
 {tab}
 <section><h2>Installing it</h2><ol class="steps"><li>Run the installer. It installs just for you, so Windows won't ask for an admin password. You can pick any drive.</li><li>Windows may say "Windows protected your PC" because the app isn't signed with a paid certificate. If you're happy with where you got it, choose More info, then Run anyway.</li><li>To remove it later, exit it from the tray, then uninstall it from Windows Settings. Your saved profiles are kept unless you tick the box to delete them.</li></ol></section>
-<section><h2>All files</h2><p>Released {e(p['released'])}. The long code under each file is its SHA-256 checksum, for checking that your download is intact.</p><ul class="files">{allf}</ul><p>{e(p['licence'])}</p></section>"""
+<section><h2>Version {p['version']} files</h2>{news}<p>Released {e(p['released'])}. The long code under each file is its SHA-256 checksum, for checking that your download is intact.</p><ul class="files">{listing(fs)}</ul><p>{e(p['licence'])}</p></section>
+{older}"""
     (R / p["slug"]).mkdir(exist_ok=True)
     (R / p["slug"] / "index.html").write_text(page(f"{p['name']}: {p['tagline']}", p["summary"], body, "../", p.get("wall")), "utf-8")
 
