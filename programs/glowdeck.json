@@ -1,26 +1,26 @@
 {
   "slug": "glowdeck",
   "name": "Glowdeck",
-  "version": "1.1.0",
-  "released": "27 December 2026",
+  "version": "1.2.0",
+  "released": "28 December 2026",
   "icon": "glowdeck-icon.png",
   "wall": true,
   "tagline": "One small app for all your PC's lights.",
   "summary": "Control RGB lighting from different brands in one place, without an account. It sits in the system tray and stays out of the way.",
   "needs": "64-bit Windows 10 or 11, AMD or Intel",
-  "note": "Motherboard lighting has been confirmed on one real PC. Memory lighting is new and has only been tested with simulated sticks, so it stays off until you turn it on. If your lights misbehave, exit Glowdeck and restart the PC; it never saves anything to your hardware.",
+  "note": "Confirmed on one real PC, with its motherboard and Corsair Vengeance DDR4 memory. The other hardware below has only been tested with simulated devices. Memory and older motherboards stay off until you turn them on. If your lights misbehave, exit Glowdeck and restart the PC.",
   "downloads": [
     {
       "label": "Download the installer",
-      "file": "Glowdeck-Setup-1.1.0.exe"
+      "file": "Glowdeck-Setup-1.2.0.exe"
     },
     {
       "label": "Portable zip",
-      "file": "Glowdeck-1.1.0-portable.zip"
+      "file": "Glowdeck-1.2.0-portable.zip"
     },
     {
       "label": "Source code",
-      "file": "Glowdeck-1.1.0-source.zip"
+      "file": "Glowdeck-1.2.0-source.zip"
     }
   ],
   "features": [
@@ -67,8 +67,16 @@
         "Built in, each light separately"
       ],
       [
-        "Supported MSI Mystic Light motherboards",
+        "MSI X870, B850 and Z890 motherboards, on supported models",
+        "Built in, each light separately"
+      ],
+      [
+        "Earlier MSI Mystic Light motherboards, on supported models",
         "Built in, one color per zone"
+      ],
+      [
+        "NZXT and JGINYUE motherboards, and NZXT lighting hubs",
+        "Built in, each light separately"
       ],
       [
         "Corsair Lighting Node, Commander Pro, LS100 and LT100",
@@ -79,22 +87,49 @@
         "Built in, each light separately"
       ],
       [
-        "Corsair DDR4 memory: Vengeance RGB, RGB Pro, RGB Pro SL and RGB RS, and Dominator Platinum RGB",
+        "Memory: Corsair DDR4 and DDR5, G.Skill, XPG, T-Force, GeIL, Kingston FURY, HyperX DDR4, Crucial Ballistix and Gigabyte AORUS",
         "Optional. Needs the free PawnIO driver from pawnio.eu and admin permission once"
       ],
       [
-        "Graphics cards, other memory, and most Razer and Logitech gear",
+        "Older ASUS and Gigabyte motherboards, and about 50 older MSI ones",
+        "Optional, the same way as memory"
+      ],
+      [
+        "Older ASRock motherboards, and Corsair memory with old firmware",
+        "Optional, steady colors only. These save each color to their own chip, so Glowdeck skips animations to avoid wearing it out"
+      ],
+      [
+        "Graphics cards, Patriot Viper memory, and most Razer and Logitech gear",
         "Needs the free OpenRGB app running with its SDK server on"
       ]
     ]
   },
   "licence": "Free software under GPL-2.0. Device protocols were learned from the OpenRGB project.",
-  "news": "New in 1.1.0: optional lighting for Corsair DDR4 memory.",
+  "news": "New in 1.2.0: lighting for many more memory brands and motherboards, including older boards. If memory lighting was already on, open Devices and press Update once.",
   "older": [
+    {
+      "version": "1.1.0",
+      "released": "27 December 2026",
+      "about": "Has lighting for Corsair DDR4 memory, but not the other memory brands or older motherboards. If you're going back to it from 1.2.0, uninstall 1.2.0 first so its memory helper is removed too. Your profiles are kept.",
+      "downloads": [
+        {
+          "label": "Download the installer",
+          "file": "Glowdeck-Setup-1.1.0.exe"
+        },
+        {
+          "label": "Portable zip",
+          "file": "Glowdeck-1.1.0-portable.zip"
+        },
+        {
+          "label": "Source code",
+          "file": "Glowdeck-1.1.0-source.zip"
+        }
+      ]
+    },
     {
       "version": "1.0.0",
       "released": "27 December 2026",
-      "about": "The first release, without memory lighting. If you're going back to it from 1.1.0, uninstall 1.1.0 first so its memory helper is removed too. Your profiles are kept.",
+      "about": "The first release, without memory lighting. If you're going back to it from a newer version, uninstall that first so its memory helper is removed too. Your profiles are kept.",
       "downloads": [
         {
           "label": "Download the installer",
