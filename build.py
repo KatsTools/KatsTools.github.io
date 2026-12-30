@@ -73,8 +73,9 @@ for p in progs:
     news = f"<p>{e(p['news'])}</p>" if p.get("news") else ""
     older = "".join(f'<section id="v{o["version"]}"><h2>Older version: {o["version"]}</h2><p>{e(o["about"])}</p><p>Released {e(o["released"])}.</p><ul class="files">{listing(files(o))}</ul></section>' for o in p.get("older", []))
     prev = f' <a href="#v{p["older"][0]["version"]}">Get {p["older"][0]["version"]} instead</a>.' if p.get("older") else ""
+    alt = f'<a class="alt" href="{dl}{fs[1]["file"]}" download>{e(fs[1]["label"])}</a>' if len(fs) > 1 else ""
     body = f"""<section class="hero"><div class="pitch"><h1>{e(p['name'])}</h1><p class="lead">{e(p['tagline'])}</p><p>{e(p['summary'])}</p>
-<div class="act"><a class="btn" href="{dl}{m['file']}" download>{e(m['label'])}</a><a class="alt" href="{dl}{fs[1]['file']}" download>{e(fs[1]['label'])}</a></div>
+<div class="act"><a class="btn" href="{dl}{m['file']}" download>{e(m['label'])}</a>{alt}</div>
 <small>Version {p['version']}, {m['size']}. {e(p['needs'])}.{prev}</small></div>
 {WALL if p.get("wall") else '<div class="cover">' + picture(p["cover"], "../", "", False) + "</div>" if p.get("cover") else ""}</section>
 <section class="note"><p>{e(p['note'])}</p></section>
