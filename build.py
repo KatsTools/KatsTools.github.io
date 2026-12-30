@@ -64,7 +64,7 @@ for p in progs:
 for p in progs:
     fs = files(p); m = fs[0]; dl = "../downloads/"
     feats = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in p["features"])
-    shots = "".join(picture(x, "../") for x in p["shots"]); q = p.get("proof")
+    shots = '<section class="shots" aria-label="Screenshots">' + "".join(picture(x, "../") for x in p["shots"]) + "</section>" if p["shots"] else ""; q = p.get("proof")
     proof = f'<section class="proof">{picture(q, "../")}<div><h2>{e(q[4])}</h2><p>{e(q[5])}</p></div></section>' if q else ""
     t = p.get("table"); tab = ""
     if t:
@@ -74,16 +74,17 @@ for p in progs:
     older = "".join(f'<section id="v{o["version"]}"><h2>Older version: {o["version"]}</h2><p>{e(o["about"])}</p><p>Released {e(o["released"])}.</p><ul class="files">{listing(files(o))}</ul></section>' for o in p.get("older", []))
     prev = f' <a href="#v{p["older"][0]["version"]}">Get {p["older"][0]["version"]} instead</a>.' if p.get("older") else ""
     alt = f'<a class="alt" href="{dl}{fs[1]["file"]}" download>{e(fs[1]["label"])}</a>' if len(fs) > 1 else ""
+    steps = "".join(f"<li>{e(x)}</li>" for x in p["install"]) if p.get("install") else """<li>Run the installer. It installs just for you, so Windows won't ask for an admin password. You can pick any drive.</li><li>Windows may say "Windows protected your PC" because the app isn't signed with a paid certificate. If you're happy with where you got it, choose More info, then Run anyway.</li><li>To remove it later, exit it from the tray, then uninstall it from Windows Settings. Your saved profiles are kept unless you tick the box to delete them.</li>"""
     body = f"""<section class="hero"><div class="pitch"><h1>{e(p['name'])}</h1><p class="lead">{e(p['tagline'])}</p><p>{e(p['summary'])}</p>
 <div class="act"><a class="btn" href="{dl}{m['file']}" download>{e(m['label'])}</a>{alt}</div>
 <small>Version {p['version']}, {m['size']}. {e(p['needs'])}.{prev}</small></div>
 {WALL if p.get("wall") else '<div class="cover">' + picture(p["cover"], "../", "", False) + "</div>" if p.get("cover") else ""}</section>
 <section class="note"><p>{e(p['note'])}</p></section>
-<section class="shots" aria-label="Screenshots">{shots}</section>
+{shots}
 {proof}
 <section><h2>What it does</h2><dl class="features">{feats}</dl></section>
 {tab}
-<section><h2>Installing it</h2><ol class="steps"><li>Run the installer. It installs just for you, so Windows won't ask for an admin password. You can pick any drive.</li><li>Windows may say "Windows protected your PC" because the app isn't signed with a paid certificate. If you're happy with where you got it, choose More info, then Run anyway.</li><li>To remove it later, exit it from the tray, then uninstall it from Windows Settings. Your saved profiles are kept unless you tick the box to delete them.</li></ol></section>
+<section><h2>{e(p.get('install_title', 'Installing it'))}</h2><ol class="steps">{steps}</ol></section>
 <section><h2>Version {p['version']} files</h2>{news}<p>Released {e(p['released'])}. The long code under each file is its SHA-256 checksum, for checking that your download is intact.</p><ul class="files">{listing(fs)}</ul><p>{e(p['licence'])}</p></section>
 {older}"""
     (R / p["slug"]).mkdir(exist_ok=True)
